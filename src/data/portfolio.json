@@ -3,8 +3,8 @@
     {
       "id": "homeserver",
       "title": "Home Server",
-      "status": 5,
-      "description": "Actually this is not a project, i just want to show my old laptop that's now turned into server and i'm proud of it :D. This 2012 Thinkpad is the place where i learn to run multiple personal project in containerized environment, deployed using Docker and Kubernetes, and served using NGINX reverse proxy and Cloudflare Tunnel as my ISP doesn't give me public IP, slide to see the architecture. Uptime SLA is 10% as there's electricity bill and cooling system constraints. Update: This server is not running anymore as i moved to another city, so those projects are now hosted on VPS",
+      "status": 4,
+      "description": "Actually this is not a project, i just want to show my old laptop that's now turned into server and i'm proud of it :D. This 2012 Thinkpad is the place where i learn to run multiple personal project in containerized environment, deployed using Docker and Kubernetes, and served using NGINX reverse proxy and Cloudflare Tunnel as my ISP doesn't give me public IP, slide to see the architecture. Uptime SLA is 10% as there's electricity bill and cooling system constraints.",
       "image": ["x201.jpg"],
       "techStack": [
         {
@@ -45,6 +45,43 @@
       ],
       "githubLink": "https://github.com/DTA32/homeserver",
       "publicLink": "",
+      "videoLink": ""
+    },
+    {
+      "id": "bdgcafe",
+      "title": "BDGCafé",
+      "status": 4,
+      "description": "Website that created as sometimes when i want to work from cafe i get confused which cafe should i go to as Bandung have trillions of cafe, all contents there are from my personal experience. Also there's a 'Meet in the middle' tool to suggest cafe in the middle of given locations as my friend would not want to hangout if it's too far from their place. Basically a diary of my cafe-hopping journey in Bandung, while also serves as a proof of learning in SEO domain and product mindset, created by SEO-oriented without sacrificing User Experience and market demands. This is my only project that's fully fledged upon first deployment, i don’t know Minimum Viable Product, i only know perfection ✨",
+      "image": ["home.png", "explore.png", "meetinthemiddle.png", "cafedetail.png"],
+      "techStack": [
+        {
+          "icon": "react",
+          "iconVar": "original",
+          "name": "Tanstack Start"
+        },
+        {
+          "icon": "google",
+          "iconVar": "plain",
+          "name": "Google Analytics"
+        },
+        {
+          "icon": "bash",
+          "iconVar": "plain",
+          "name": "Leaflet + OpenStreetMap"
+        },
+        {
+          "icon": "go",
+          "iconVar": "plain",
+          "name": "Go Gin"
+        },
+        {
+          "icon": "postgresql",
+          "iconVar": "plain",
+          "name": "PostgreSQL"
+        }
+      ],
+      "githubLink": "https://github.com/DTA32/bandung-coffeeshop-fe",
+      "publicLink": "https://bdgcafe.com",
       "videoLink": ""
     },
     {
@@ -182,23 +219,6 @@
       "githubLink": "",
       "publicLink": "",
       "videoLink": ""
-    },
-    {
-      "id": "bandung-coffee-shop-review",
-      "title": "Bandung Coffee Shop Review",
-      "status": 2,
-      "description": "Website that created as sometimes when i want to work from cafe i get confused which cafe should i go to as Bandung have trillions of cafe, all contents there are from my personal experience. Also put map that can suggest cafe in the middle of given locations as my friend would not want to hangout if it's too far from their place. Still on progress...",
-      "image": [],
-      "techStack": [
-        {
-          "icon": "react",
-          "iconVar": "original",
-          "name": "Tanstack Start"
-        }
-      ],
-      "githubLink": "",
-      "publicLink": "",
-      "videoLink": ""
     }
   ],
   "showcase": [
@@ -287,23 +307,6 @@
       ],
       "githubLink": "https://github.com/DTA32/mraditya-site",
       "publicLink": "https://mraditya.my.id/",
-      "videoLink": ""
-    },
-    {
-      "id": "link-sanitizer",
-      "title": "Social Media Link Sanitizer",
-      "status": 1,
-      "description": "Simple website that sanitize sharing link of social media that having trackers such as TikTok and Instagram, reasons why i created this because i don't want my friends know my second account that contains very normal things (trust me)",
-      "image": [],
-      "techStack": [
-        {
-          "icon": "nuxtjs",
-          "iconVar": "plain",
-          "name": "Nuxt.js"
-        }
-      ],
-      "githubLink": "",
-      "publicLink": "",
       "videoLink": ""
     },
     {
