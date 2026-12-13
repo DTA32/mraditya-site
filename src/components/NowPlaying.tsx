@@ -1,9 +1,10 @@
 "use client";
 import useSWR from "swr";
 import Image from "next/image";
+import { apiURL } from "@/lib/api";
 
 const fetcher = (url: string) => fetch(url).then((res) => res.json());
-const apiURL = "https://api.dta32.my.id/v3/music/now-playing";
+const nowPlayingURL = `${apiURL}/v3/music/now-playing`;
 
 // dta32-site-backend: {data: {is_playing, track: {artist, title, album, artwork_url, link_url}}}
 type Track = {
@@ -15,7 +16,7 @@ type Track = {
 };
 
 export default function NowPlaying() {
-  const { data, error, isLoading } = useSWR(`${apiURL}`, fetcher);
+  const { data, error, isLoading } = useSWR(nowPlayingURL, fetcher);
   if (isLoading)
     return (
       <div className="hidden lg:block h-2/3 select-none w-[360px]">

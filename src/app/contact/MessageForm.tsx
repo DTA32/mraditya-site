@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { apiURL } from "@/lib/api";
 
 export default function MessageForm() {
     const [name, setName] = useState("");
@@ -24,7 +25,7 @@ export default function MessageForm() {
         }
         setLoading(true);
         // dta32-site-backend: {data, message}; success is the HTTP status (201).
-        const res = await fetch("https://api.dta32.my.id/v3/messages", {
+        const res = await fetch(`${apiURL}/v3/messages`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ name: name, email: email, content: message }),
