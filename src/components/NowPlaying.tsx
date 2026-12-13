@@ -3,7 +3,16 @@ import useSWR from "swr";
 import Image from "next/image";
 
 const fetcher = (url: string) => fetch(url).then((res) => res.json());
-const apiURL = "https://dta32.my.id/api/v2/music/nowPlaying";
+const apiURL = "https://api.dta32.my.id/v3/music/now-playing";
+
+// dta32-site-backend: {data: {is_playing, track: {artist, title, album, artwork_url, link_url}}}
+type Track = {
+  artist: string;
+  title: string;
+  album?: string;
+  artwork_url: string | null;
+  link_url: string | null;
+};
 
 export default function NowPlaying() {
   const { data, error, isLoading } = useSWR(`${apiURL}`, fetcher);
@@ -35,14 +44,17 @@ export default function NowPlaying() {
       </div>
     );
   }
-  const isPlaying = data.data.playing_data !== null;
-  const isSong = data.data.playing_data?.type === "track";
+  const track: Track | null = data.data?.is_playing ? data.data.track : null;
+  const isPlaying = track !== null;
+  const link =
+    track?.link_url ??
+    (track
+      ? `https://music.apple.com/id/search?term=${encodeURIComponent(`${track.artist} ${track.title}`)}`
+      : "");
   return (
     <a
       href={
-        isPlaying && isSong
-          ? data.data.playing_data.item.href
-          : "https://open.spotify.com/user/t56tgotgnyyhud9rkhvbabz7a"
+        isPlaying ? link : "https://open.spotify.com/user/t56tgotgnyyhud9rkhvbabz7a"
       }
       target="_blank"
       rel="noreferrer noopener"
@@ -51,10 +63,10 @@ export default function NowPlaying() {
       <div className="group relative h-full w-full">
         <div className="flex flex-row px-2 h-full w-full items-center gap-x-2 group-hover:brightness-[0.25] duration-300">
           <div>
-            {isPlaying && isSong && (
+            {track?.artwork_url && (
               <Image
-                src={data.data.playing_data.item.album.imageUrl}
-                alt={`${data.data.playing_data.item.name} album art`}
+                src={track.artwork_url}
+                alt={`${track.title} album art`}
                 width={40}
                 height={40}
                 className="min-w-[40px]"
@@ -67,11 +79,7 @@ export default function NowPlaying() {
               Currently listening to
             </p>
             <p className="truncate w-full text-white text-sm">
-              {isPlaying && isSong
-                ? `${data.data.playing_data.item.artist.name} - ${data.data.playing_data.item.name}`
-                : !isPlaying
-                  ? "Offline"
-                  : "Either an ad or a podcast"}
+              {track ? `${track.artist} - ${track.title}` : "Offline"}
             </p>
           </div>
         </div>

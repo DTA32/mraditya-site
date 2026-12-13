@@ -23,12 +23,14 @@ export default function MessageForm() {
             return;
         }
         setLoading(true);
-        const result = await fetch("https://dta32.my.id/api/v2/message", {
+        // dta32-site-backend: {data, message}; success is the HTTP status (201).
+        const res = await fetch("https://api.dta32.my.id/v3/messages", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ name: name, email: email, content: message }),
-        }).then((res) => res.json());
-        if (result.status === "success") {
+        }).catch(() => null);
+        const result = res ? await res.json().catch(() => null) : null;
+        if (res?.ok) {
             localStorage.setItem("hasSent", "true");
             setNotification("Message sent successfully.");
             setName("");
@@ -38,8 +40,13 @@ export default function MessageForm() {
                 setNotification("");
             }, 5000);
         } else {
-            console.error(result.message);
-            setNotification("Failed to send message.");
+            console.error(result?.message);
+            // 400 explains what to fix; 429 means 3 messages in the last hour from this network.
+            setNotification(
+                res && (res.status === 400 || res.status === 429) && result?.message
+                    ? result.message
+                    : "Failed to send message."
+            );
             setTimeout(() => {
                 setNotification("");
             }, 5000);
