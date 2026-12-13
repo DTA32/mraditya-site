@@ -7,6 +7,9 @@ import { PortfolioModalProps } from "@/types/PortfolioModal";
 import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Keyboard, Navigation, Pagination } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/pagination";
 
 export default function PortfolioDetail(props: {
   data: PortfolioModalProps;
