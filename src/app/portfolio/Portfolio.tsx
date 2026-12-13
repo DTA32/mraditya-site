@@ -1,4 +1,5 @@
 "use client";
+import type { JSX } from "react";
 import PortfolioCard from "./PortfolioCard";
 import PortfolioJSON from "@/data/portfolio.json";
 import { useState } from "react";

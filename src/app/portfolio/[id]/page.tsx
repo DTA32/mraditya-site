@@ -9,8 +9,9 @@ const allData = PortfolioJSON.main
   .concat(PortfolioJSON.old)
   .concat(PortfolioJSON.showcase);
 
-export async function generateMetadata({ params }: { params: { id: string } }) {
-  const project = allData.find((project) => project.id === params.id);
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const project = allData.find((project) => project.id === id);
   if (project) {
     const props: PortfolioModalProps = project as PortfolioModalProps;
     const description = props.description
@@ -46,8 +47,9 @@ export async function generateMetadata({ params }: { params: { id: string } }) {
   };
 }
 
-export default async function Page({ params }: { params: { id: string } }) {
-  const project = allData.find((project) => project.id === params.id);
+export default async function Page({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const project = allData.find((project) => project.id === id);
   if (!project) {
     notFound();
   }
